@@ -1,0 +1,20 @@
+---
+- name: Instalacja PostgreSQL
+  hosts: db_servers
+  become: yes
+
+  tasks:
+    - name: Aktualizacja pakietów
+      apt:
+        update_cache: yes
+
+    - name: Instalacja PostgreSQL
+      apt:
+        name: postgresql
+        state: present
+
+    - name: Uruchomienie i włączenie usługi PostgreSQL
+      service:
+        name: postgresql
+        state: started
+        enabled: yes

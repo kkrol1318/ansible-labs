@@ -1,0 +1,12 @@
+- name: Pierwsza automatyzacja - aktualizacja systemu
+  hosts: app_servers
+  become: yes
+
+  tasks:
+    - name: Aktualizacja listy pakietów
+      ansible.builtin.apt:
+        update_cache: yes
+
+    - name: Upgrade systemu
+      ansible.builtin.apt:
+        upgrade: "yes"

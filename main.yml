@@ -1,0 +1,8 @@
+# Numer albumu: 239621
+# Imię i nazwisko: Kamila Król
+
+- import_playbook: update.yml
+- import_playbook: install_git.yml
+- import_playbook: install_dev_tools.yml
+- import_playbook: install_minio.yml
+- import_playbook: deploy.yml
